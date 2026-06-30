@@ -1,3 +1,6 @@
+# --- Servidor de producción ---
+gunicorn==22.0.0
+
 # --- Dependencias principales ---
 Flask==3.0.3
 Flask-Cors==4.0.0
