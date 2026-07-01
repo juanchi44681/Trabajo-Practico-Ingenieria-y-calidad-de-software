@@ -214,8 +214,8 @@ export default function EnrollmentPage({
                 })}
               </select>
             </label>
-            <p className="note">{requiresSizeNotice}</p>
           </div>
+          <p className="note" style={{ marginTop: '8px' }}>{requiresSizeNotice}</p>
         </section>
 
         <section className="panel">
@@ -249,6 +249,8 @@ export default function EnrollmentPage({
                   border: 'none',
                   padding: 0,
                   cursor: 'pointer',
+                  fontSize: 'inherit',
+                  fontFamily: 'inherit',
                 }}
               >
                 términos y condiciones

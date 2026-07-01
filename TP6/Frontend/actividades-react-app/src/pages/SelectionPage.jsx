@@ -53,32 +53,26 @@ export default function SelectionPage({
               style={{
                 cursor: tieneTurnoSuficiente ? 'pointer' : 'not-allowed',
                 opacity: tieneTurnoSuficiente ? 1 : 0.5,
-                position: 'relative', // para posicionar la etiqueta a la derecha
               }}
             >
-              <Card
-                icon={a.icon}
-                title={a.title}
-                description={`${a.description} · ${turnosConCupo} horarios con cupo · ${totalDisponibles} lugares totales`}
-                isSelected={isSelected}
-              />
-               {cupoMax != null && (
-                <span
-                  className="cupo-max-tag"
-                  style={{
-                    position: 'absolute',
-                    right: '16px',
-                    top: '50%',
-                    transform: 'translateY(-50%)',
-                    fontSize: '0.9rem',
-                    color: '#475569',        // slate-600 aprox
-                    fontWeight: 600,
-                    whiteSpace: 'nowrap',
-                  }}
-                >
-                  Cupo máx: {cupoMax}
-                </span>
-              )}
+              <div
+                className={`card ${isSelected ? 'card--selected' : 'card--unselected'}`}
+                role="button"
+                tabIndex={0}
+                onKeyPress={(e) => { if (e.key === 'Enter') handleActivitySelect(a); }}
+              >
+                <div className="card__icon" aria-hidden>{a.icon}</div>
+                <div className="card__body">
+                  <h3 className="card__title">{a.title}</h3>
+                  <p className="card__desc">{`${a.description} · ${turnosConCupo} horarios con cupo · ${totalDisponibles} lugares totales`}</p>
+                </div>
+                {cupoMax != null && (
+                  <span className="cupo-max-tag">
+                    Cupo máx: {cupoMax}
+                  </span>
+                )}
+                {isSelected && <div className="card__tag">SELECCIONADA</div>}
+              </div>
             </div>
           );
         })}

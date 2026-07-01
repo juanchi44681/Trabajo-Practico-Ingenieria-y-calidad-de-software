@@ -18,6 +18,7 @@ export default function App() {
   const [selectedActivity, setSelectedActivity] = useState(null);
   const [numParticipants, setNumParticipants] = useState(1);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
   const [activities, setActivities] = useState([]);
 
   // ---- carga y refresco de disponibilidad ----
@@ -36,8 +37,13 @@ export default function App() {
 
   useEffect(() => {
     (async () => {
-      try { await loadDisponibilidad(); }
-      finally { setLoading(false); }
+      try {
+        await loadDisponibilidad();
+      } catch (e) {
+        setError('No se pudo conectar con el servidor. Verificá que el backend esté corriendo.');
+      } finally {
+        setLoading(false);
+      }
     })();
   }, []);
 
@@ -62,6 +68,10 @@ export default function App() {
 
   if (loading) {
     return <div className="app-root"><div className="app-container"><main className="app-main"><p>Cargando…</p></main></div></div>;
+  }
+
+  if (error) {
+    return <div className="app-root"><div className="app-container"><main className="app-main"><p style={{color:'red'}}>{error}</p></main></div></div>;
   }
 
   return (
